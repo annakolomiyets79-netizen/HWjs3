@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>HW</title>
+</head>
+<body>
+    <script>
+        let scorePlayer = 0;
+        let scoreComp = 0;
+
+        while (true) {
+            let choice = prompt("Ur turn: r, p, s, l, o (q - exit)");
+
+            if (choice == "q" || choice == null) break;
+
+            let list = ["r", "p", "s", "l", "o"];
+            let comp = list[Math.floor(Math.random() * 5)];
+
+            alert("You: " + choice + " vs Comp: " + comp);
+
+            if (choice == comp) {
+                alert("Noone win");
+            } 
+
+            else if (
+                (choice == "r" && (comp == "s" || comp == "l")) ||
+                (choice == "p" && (comp == "r" || comp == "o")) ||
+                (choice == "s" && (comp == "p" || comp == "l")) || 
+                (choice == "l" && (comp == "o" || comp == "p")) || 
+                (choice == "o" && (comp == "s" || comp == "r"))    
+            ) {
+                alert("Win! +1 point for you");
+                scorePlayer = scorePlayer + 1;
+            } 
+
+            else {
+                alert("Lose! +1 point to comp");
+                scoreComp = scoreComp + 1;
+            }
+
+            alert("score - player: " + scorePlayer + "  / Comp: " + scoreComp);
+        }
+
+        alert("The end.");
+    </script>
+
+</body>
+</html>
